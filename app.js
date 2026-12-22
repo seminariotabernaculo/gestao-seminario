@@ -413,7 +413,7 @@ function liga() {
   N.aoMudar(pintaSt);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   const r = await N.inicia(); if (r.espera) return;
-  if (r.entrar) return portao('Secretaria', r.msg || (N.temCliente() ? 'Entre com a conta Google do seminário. Os dados ficam só no Google Drive dessa conta.' : 'A entrada com o Google ainda não foi ligada. Por enquanto, veja a demonstração.'), h`<div class="cx">${N.temCliente() ? h`<button class="b" data-a="entrar">Entrar com o Google</button>` : ''}<button class="b2" data-a="demo">Ver demonstração</button><p class="sm" style="text-align:center">A demonstração usa pessoas fictícias e não sai deste aparelho.</p></div>`);
+  if (r.entrar) return portao('Secretaria', r.msg || (N.temCliente() ? 'Entre com a conta Google do seminário. Os dados ficam só no Google Drive dessa conta.' : 'A entrada com o Google ainda não foi ligada. Por enquanto, veja a demonstração.'), h`<div class="cx">${N.temCliente() ? h`<button class="b" data-a="entrar">Entrar com o Google</button>` : ''}<button class="b2" data-a="demo">Ver demonstração</button><p class="sm" style="text-align:center">A demonstração usa pessoas fictícias e não sai deste aparelho.</p><p class="sm" style="text-align:center"><a href="privacidade.html">Política de privacidade</a></p></div>`);
   liga(); if (r.msg) aviso(r.msg, 7000);
 })();
 }
