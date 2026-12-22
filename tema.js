@@ -1,3 +1,5 @@
+/* O sistema não abre dentro da página de outro site (evita cliques enganados). */
+if (window.self !== window.top) { document.documentElement.style.display = 'none'; window.stop(); throw new Error('Abra o sistema direto no navegador.'); }
 /* Claro ou escuro, à escolha de quem usa. Fica guardado neste aparelho; começa no claro. */
 window.TEMA = (() => {
   const K = 'seminario.tema', r = document.documentElement;
