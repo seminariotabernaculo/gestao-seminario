@@ -30,7 +30,7 @@ const DIAS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quint
 const semAtual = () => { const d = new Date(); return `${d.getFullYear()}.${d.getMonth() < 6 ? 1 : 2}`; };
 const cfg = () => ({ responsavel: '', media: 7, presenca: 75, semestre: semAtual(), valor: 0, venc: 10, abona: false, backupEm: '', ...(D.config.geral || {}) });
 let tAviso; const aviso = (t, ms = 4000) => { $('#aviso').textContent = t; clearTimeout(tAviso); tAviso = setTimeout(() => { $('#aviso').textContent = ''; }, ms); };
-const I = { home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', check: 'M5 4h14v17H5zM9 2.5h6v3H9zM8.5 13l2.5 2.5 4.5-5', pen: 'M4 20l1-4L16.5 4.5l3 3L8 19zM13 20h7', ppl: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6.5 6.5 0 0 1 3.5 6', book: 'M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14', cap: 'M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5', card: 'M3 5.5h18v13H3zM3 10h18M7 15h4', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2', back: 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5', cog: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z' };
+const I = { home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', check: 'M5 4h14v17H5zM9 2.5h6v3H9zM8.5 13l2.5 2.5 4.5-5', pen: 'M4 20l1-4L16.5 4.5l3 3L8 19zM13 20h7', ppl: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6.5 6.5 0 0 1 3.5 6', book: 'M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14', cap: 'M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5', card: 'M3 5.5h18v13H3zM3 10h18M7 15h4', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2', back: 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5', lua: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z', sol: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400', cog: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z' };
 const ico = (d, n = 18) => cru(`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[d]}"/></svg>`);
 const tile = d => h`<span class="tl">${ico(d)}</span>`;
 const av = n => h`<span class="av" aria-hidden="true">${ini(n)}</span>`;
@@ -64,6 +64,7 @@ const falhou = e => aviso(e?.code === 'quota_exceeded' ? 'O espaço de dados est
 const semId = ({ id, ...r }) => r;
 
 /* ---------- telas ---------- */
+const btTema = () => { const e = TEMA.escuro(); return h`<button type="button" class="tema" data-a="tema" aria-label="${e ? 'Usar tela clara' : 'Usar tela escura'}" title="${e ? 'Usar tela clara' : 'Usar tela escura'}">${ico(e ? 'sol' : 'lua', 20)}</button>`; };
 const cab = (t, s, dir) => h`<header class="hd"><div><h1>${t}</h1><p class="sub">${s}</p></div>${dir}</header>`;
 const vazio = (t, s, b) => h`<div class="card vazio"><h2>${t}</h2><p class="sub">${s}</p>${b}</div>`;
 const card = (i, n, t, s) => h`<div class="card"><div class="p" style="justify-content:space-between;margin-bottom:14px">${tile(i)}<span class="num">${n}</span></div><b>${t}</b><div class="sm">${s}</div></div>`;
@@ -196,13 +197,13 @@ const ST = { ok: ['Salvo no Drive', 'ok'], enviando: ['Salvando…', ''], entrar
 const pintaSt = () => { const b = $('#st'); if (!b) return; const [t, c] = ST[N.estado().st] || ['Conectando…', '']; b.textContent = t; b.className = c; };
 const sujo = () => S.modal || S.aula?.sujo || S.notas?.sujo || S.ocupado;
 let pend = false;
-function portao(t, s, x) { pinta($('#app'), h`<div class="gate"><img src="emblema.png" alt="Logo do seminário" width="170"><h1>Seminário Teológico<br>Tabernáculo de Deus</h1><b>${t}</b><p class="sub" style="max-width:44ch">${s}</p>${x}</div>`); }
+function portao(t, s, x) { pinta($('#app'), h`<div class="gate"><div class="canto">${btTema()}</div><img src="emblema.png" alt="Logo do seminário" width="170"><h1>Seminário Teológico<br>Tabernáculo de Deus</h1><b>${t}</b><p class="sub" style="max-width:44ch">${s}</p>${x}</div>`); }
 function render(forca) {
   if (!db) return; if (!forca && (sujo() || document.activeElement?.matches?.('#app input,#app select,#app textarea'))) { pend = true; return; } pend = false;
   if (COL.some(c => !chegou[c])) return;
   const m = MENU; if (S.v !== 'aluno' && !m.some(x => x[0] === S.v && x[1])) S.v = 'inicio';
   const at = S.v === 'aluno' ? 'alunos' : S.v, eu = N.conta().nome || 'Secretaria', y = scrollY;
-  pinta($('#app'), h`<div id="top"><div class="p"><img src="logo.png" alt="" width="40" height="40"><div style="line-height:1.3"><b>Tabernáculo de Deus</b><div class="sm">Seminário Teológico</div></div></div><div class="p"><span id="sem">${pil('Semestre ' + cfg().semestre, 'y')}</span><button id="st" data-a="sinc"></button></div></div>
+  pinta($('#app'), h`<div id="top"><div class="p"><img src="logo.png" alt="" width="40" height="40"><div style="line-height:1.3"><b>Tabernáculo de Deus</b><div class="sm">Seminário Teológico</div></div></div><div class="p"><span id="sem">${pil('Semestre ' + cfg().semestre, 'y')}</span><button id="st" data-a="sinc"></button>${btTema()}</div></div>
   <div id="lay"><div id="side"><nav aria-label="Menu principal">${m.map(x => x[1] ? h`<a href="#${x[0]}" data-a="nav" data-v="${x[0]}" class="${x[0] === at ? 'on' : ''}" ${cru(x[0] === at ? 'aria-current="page"' : '')}>${ico(x[2])}<span style="all:unset">${x[1]}</span></a>` : h`<span>${x[0]}</span>`)}</nav><div id="eu" class="p">${av(eu)}<div style="line-height:1.35"><b style="font-size:13px">${eu}</b><div class="sm">Secretaria</div></div></div></div>
   <main><img class="marca" src="logo.png" alt=""><div id="pg">${V[S.v]()}</div></main></div>`);
   scrollTo(0, y); filtra(); pintaSt(); const nv = $('#side nav'), on = $('#side a.on'); if (nv.scrollWidth > nv.clientWidth) nv.scrollLeft = on.offsetLeft - nv.clientWidth / 2 + on.offsetWidth / 2;
@@ -278,6 +279,7 @@ const A = {
   },
   async exclui(b) { const { t, id } = S.modal, f = F[t]({ ...D[{ aluno: 'alunos', prof: 'professores', disc: 'disciplinas' }[t]][id], id }); if (f.trava) { $('#erro').textContent = f.trava; return; } if (!duasVezes(b, 'ex' + id, 'Tocar de novo para excluir')) return; try { await apaga(f.col, id); if (S.v === 'aluno') S.v = 'alunos'; fecha(); aviso('Excluído.'); } catch (e) { falhou(e); } },
   async desfaz(b) { if (!duasVezes(b, b.dataset.id, 'Confirmar?')) return; try { await apaga('mens', b.dataset.id); render(true); } catch (e) { falhou(e); } },
+  tema: () => { TEMA.troca(); document.querySelectorAll('.tema').forEach(b => { b.outerHTML = val(btTema()); }); $('.tema')?.focus(); },
   sinc: () => { const e = N.estado().st; if (e === 'demo') return vai('ajustes'); if (e === 'entrar') { if (sujo()) return aviso('Salve o que está aberto antes de reconectar.'); return N.entrar(); } N.sincroniza(); },
   sair: b => { if (N.estado().pend && !N.ehDemo()) return aviso('Há mudanças que ainda não foram para o Drive. Espere aparecer "Salvo no Drive" antes de sair.', 7000); if (duasVezes(b, 'sair', 'Tocar de novo para sair')) N.sair(); },
   entrar: () => N.entrar(), demo: () => { N.demo(); liga(); if (!lista('alunos').length) A.exemplo(); },
