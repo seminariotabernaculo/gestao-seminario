@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir sem internet. Os dados não passam por aqui.
-const VERSAO = "seminario-1.1.1";
+const VERSAO = "seminario-1.2.0";
 const ARQUIVOS = ["./", "index.html", "app.css", "app.js", "tema.js", "nuvem.js", "config.js", "manifest.webmanifest", "logo.png", "emblema.png", "js/jspdf.umd.min.js",
   "icones/apple-touch-icon.png", "icones/icone-192.png", "icones/icone-512.png", "fontes/plus-jakarta-sans-latin-wght-normal.woff2"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS.map((a) => new Request(a, { cache: "reload" })))).then(() => self.skipWaiting())); });
