@@ -7,4 +7,4 @@ Nenhum dado fica neste repositório. Os registros ficam no aparelho e na pasta e
 - `config.js`: ID do cliente OAuth do Google (não é segredo).
 - `nuvem.js`: entrada com o Google, dados no aparelho e no Drive.
 - `app.js`: telas e regras.
-- `sw.js`: abre sem internet. Mude `VERSAO` a cada publicação.
+- `sw.js`: abre sem internet. A cada publicação, mude `VERSAO` aqui e o `?v=` em `index.html`.
